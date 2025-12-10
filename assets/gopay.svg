@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="20" fill="#00a79d"/>
+  <circle cx="40" cy="45" r="20" fill="#fff" opacity="0.9"/>
+  <rect x="60" y="35" width="40" height="20" rx="6" fill="#fff" opacity="0.9"/>
+  <text x="60" y="92" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#fff" text-anchor="middle">GoPay</text>
+</svg>

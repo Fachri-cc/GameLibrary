@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="20" fill="#2d8cff"/>
+  <path d="M30 70c6-20 24-34 50-30v10c-22-3-38 7-45 20-4 8-5 8-5 0 0-3 0-5 0-10z" fill="#fff" opacity="0.9"/>
+  <text x="60" y="80" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#fff" text-anchor="middle">DANA</text>
+</svg>

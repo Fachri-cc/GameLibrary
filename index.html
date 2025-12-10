@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStore - Your Game Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <span class="logo-icon">🎮</span>
+                <span>GameStore</span>
+            </div>
+
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Cari game..." onkeypress="handleSearchKey(event)">
+            </div>
+
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Cart
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="all" onclick="switchTab('all', event)">All</button>
+            <button class="nav-tab" data-tab="Action" onclick="switchTab('Action', event)">Action</button>
+            <button class="nav-tab" data-tab="RPG" onclick="switchTab('RPG', event)">RPG</button>
+            <button class="nav-tab" data-tab="Racing" onclick="switchTab('Racing', event)">Racing</button>
+            <button class="nav-tab" data-tab="Adventure" onclick="switchTab('Adventure', event)">Adventure</button>
+            <button class="nav-tab" data-tab="Horror" onclick="switchTab('Horror', event)">Horror</button>
+            <button class="nav-tab" data-tab="Sports" onclick="switchTab('Sports', event)">Sports</button>
+            <button class="nav-tab" data-tab="library" onclick="switchTab('library', event)">📚 Library</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Store Section -->
+        <div id="storeSection">
+            <h2 class="section-title">
+                <span class="title-icon">⭐</span>
+                Featured Games
+            </h2>
+
+            <div class="featured-game" onclick="addToCart(games[0])">
+                <img class="featured-icon" src="assets/Eternium.jpeg" alt="">
+                <div class="featured-info">
+                    <h1 class="featured-title">Eternium</h1>
+                    <div class="featured-rating">
+                        ⭐ <span>4.5</span>
+                    </div>
+                    <span class="genre-badge">RPG</span>
+                    <div class="featured-price-section">
+                        <span class="discount-badge">-20%</span>
+                        <div class="price-box">
+                            <span class="original-price">Rp 299.000</span>
+                            <span class="discounted-price">Rp 239.200</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        🛒 Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="games-grid" id="gamesGrid"></div>
+        </div>
+
+        <!-- Library Section -->
+        <div id="librarySection" class="hidden">
+            <h2 class="section-title">
+                <span class="title-icon">📚</span>
+                My Library
+            </h2>
+            <div class="library-grid" id="libraryGrid"></div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal" onclick="closeCartOnOutside(event)">
+        <div class="cart-content" onclick="event.stopPropagation()">
+            <div class="cart-header">
+                <h2>🛒 Shopping Cart</h2>
+                <button class="close-cart" onclick="toggleCart()">✕</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="cartTotalPrice">Rp 0</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Checkout</button>
+            </div>
+            <!-- Payment Panel (hidden until Checkout) -->
+            <div class="payment-panel hidden" id="paymentPanel">
+                <div class="payment-header">
+                    <h3>Pilih Metode Pembayaran</h3>
+                    <button class="close-payment" onclick="closePaymentPanel()">✕</button>
+                </div>
+                <div class="payment-summary">
+                    <span>Jumlah yang harus dibayar:</span>
+                    <strong id="paymentTotal">Rp 0</strong>
+                </div>
+
+                <div class="payment-methods" id="paymentMethods">
+                    <button class="method" onclick="selectPaymentMethod('dana')">
+                        <img src="assets/dana.svg" alt="Dana" class="pay-icon">
+                        <span class="method-label">Dana</span>
+                    </button>
+                    <button class="method" onclick="selectPaymentMethod('gopay')">
+                        <img src="assets/gopay.svg" alt="GoPay" class="pay-icon">
+                        <span class="method-label">GoPay</span>
+                    </button>
+                    <button class="method" onclick="selectPaymentMethod('shopeepay')">
+                        <img src="assets/shopeepay.svg" alt="ShopeePay" class="pay-icon">
+                        <span class="method-label">ShopeePay</span>
+                    </button>
+                    <button class="method" onclick="selectPaymentMethod('qris')">
+                        <img src="assets/qris.svg" alt="QRIS" class="pay-icon">
+                        <span class="method-label">QRIS</span>
+                    </button>
+                    <button class="method" onclick="selectPaymentMethod('bank')">
+                        <img src="assets/bank.svg" alt="Transfer Bank" class="pay-icon">
+                        <span class="method-label">Transfer Bank</span>
+                    </button>
+                </div>
+
+                <div class="payment-details" id="paymentDetails">
+                    <p>Pilih metode pembayaran untuk melihat instruksi.</p>
+                </div>
+
+                <div class="payment-actions">
+                    <button class="confirm-pay" id="confirmPayBtn" onclick="confirmPayment()" disabled>Bayar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
